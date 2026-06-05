@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>Film record</title>
+  <style>
+    body { margin:0; font-family:Arial,sans-serif; }
+    header { display:flex; justify-content:space-between; align-items:center; background:#0086C9; padding:10px 20px;  color:#FFFFFF; }
+    h1 { text-align:center; color:#FFFFFF; }
+    .container { display:flex; justify-content:center; align-items:flex-start; }
+    .main-table { flex:0 0 65%; text-align:center; }
+    .side-table { flex:0 0 30%; margin-left:20px; }
+    table { border-collapse: collapse; width:100%; margin:20px auto; }
+    th, td { border:1px solid #FFFFFF; padding:8px; text-align:center; vertical-align:middle color:#FFFFFF; }
+    th { background-color:#0086C9;  color:#FFFFFF;}
+	td { color:#FFFFFF;}
+    img { height:1em; vertical-align:middle; margin-right:5px; }
+    .copy-btn { cursor:pointer; margin-left:5px; vertical-align:middle; }
+    .copied { color:#08FF00; font-size:0.8em; margin-left:5px; }
+    button { margin:10px; padding:6px 12px; background:none; border:none; cursor:pointer; font-size:16px;  color:#FFFFFF; }
+    button:hover { color:#C2C2C2; }
+  </style>
+  <script>
+    function switchLanguage(lang) {
+      if (lang === "zh") {
+        document.getElementById("mainTitleBtn").innerText = "我的菲林紀錄";
+        document.getElementById("titleHeader").innerText = "我的紀錄表";
+        document.getElementById("countHeader").innerText = "數量";
+        document.getElementById("dateHeader").innerText = "日期";
+        document.getElementById("brandHeader").innerText = "品牌";
+        document.getElementById("filmHeader").innerText = "菲林";
+        document.getElementById("noteHeader").innerText = "備註";
+        document.getElementById("brandUsedHeader").innerText = "曾使用的品牌";
+        document.getElementById("filmUsedHeader").innerText = "曾使用的菲林";
+        document.getElementById("addRowBtn").innerText = "新增列";
+        document.getElementById("deleteRowBtn").innerText = "刪除列";
+      } else {
+        document.getElementById("mainTitleBtn").innerText = "My Film Record";
+        document.getElementById("titleHeader").innerText = "My Record Table";
+        document.getElementById("countHeader").innerText = "Count";
+        document.getElementById("dateHeader").innerText = "Date";
+        document.getElementById("brandHeader").innerText = "Brand";
+        document.getElementById("filmHeader").innerText = "Film";
+        document.getElementById("noteHeader").innerText = "Note";
+        document.getElementById("brandUsedHeader").innerText = "Brands Used";
+        document.getElementById("filmUsedHeader").innerText = "Films Used";
+        document.getElementById("addRowBtn").innerText = "Add Row";
+        document.getElementById("deleteRowBtn").innerText = "Delete Row";
+      }
+      localStorage.setItem("lang", lang);
+      updateCount();
+      updateBrandFilmUsed();
+    }
+
+    function copyText(text, element) {
+      navigator.clipboard.writeText(text).then(() => {
+        let lang = localStorage.getItem("lang") || "zh";
+        let span = document.createElement("span");
+        span.className = "copied";
+        span.innerText = (lang === "zh") ? "已複製" : "Copied";
+        element.parentNode.appendChild(span);
+        setTimeout(() => span.remove(), 1500);
+      });
+    }
+
+    function addRow() {
+      let table = document.getElementById("myTable");
+      let row = table.insertRow(-1);
+      let cell0 = row.insertCell(0);
+      let cell1 = row.insertCell(1);
+      let cell2 = row.insertCell(2);
+      let cell3 = row.insertCell(3);
+      let cell4 = row.insertCell(4);
+      cell1.contentEditable = "true";
+      cell2.contentEditable = "true";
+      cell3.contentEditable = "true";
+      cell4.contentEditable = "true";
+      cell1.innerHTML = "新日期";
+      cell2.innerHTML = "新品牌";
+      cell3.innerHTML = "新菲林";
+      cell4.innerHTML = "新備註";
+      saveTable();
+      updateCount();
+      updateBrandFilmUsed();
+    }
+
+    function deleteRow() {
+      let table = document.getElementById("myTable");
+      if (table.rows.length > 1) {
+        table.deleteRow(table.rows.length - 1);
+        saveTable();
+        updateCount();
+        updateBrandFilmUsed();
+      }
+    }
+
+    function saveTable() {
+      let table = document.getElementById("myTable");
+      let rows = table.rows;
+      let data = [];
+      for (let i = 1; i < rows.length; i++) {
+        let cells = rows[i].cells;
+        data.push({
+          count: cells[0].innerText,
+          date: cells[1].innerText,
+          brand: cells[2].innerText,
+          film: cells[3].innerText,
+          note: cells[4].innerText
+        });
+      }
+      localStorage.setItem("filmTable", JSON.stringify(data));
+      updateBrandFilmUsed();
+    }
+
+    function loadTable() {
+      let saved = localStorage.getItem("filmTable");
+      if (saved) {
+        let data = JSON.parse(saved);
+        let table = document.getElementById("myTable");
+        table.innerHTML = `
+          <tr>
+            <th id="countHeader">數量</th>
+            <th id="dateHeader">日期</th>
+            <th id="brandHeader">品牌</th>
+            <th id="filmHeader">菲林</th>
+            <th id="noteHeader">備註</th>
+          </tr>
+        `;
+        data.forEach((row, index) => {
+          let newRow = table.insertRow(-1);
+          let cell0 = newRow.insertCell(0);
+          let cell1 = newRow.insertCell(1);
+          let cell2 = newRow.insertCell(2);
+          let cell3 = newRow.insertCell(3);
+          let cell4 = newRow.insertCell(4);
+          cell0.innerText = index + 1;
+          cell1.contentEditable = "true";
+          cell2.contentEditable = "true";
+          cell3.contentEditable = "true";
+          cell4.contentEditable = "true";
+          cell1.innerText = row.date;
+          cell2.innerText = row.brand;
+          cell3.innerText = row.film;
+          cell4.innerText = row.note;
+        });
+      }
+      updateCount();
+      updateBrandFilmUsed();
+    }
+
+    function updateCount() {
+      let table = document.getElementById("myTable");
+      for (let i = 1; i < table.rows.length; i++) {
+        table.rows[i].cells[0].innerText = i;
+      }
+    }
+
+    function updateBrandFilmUsed() {
+      let table = document.getElementById("myTable");
+      let brands = new Set();
+      let brandFilms = new Set();
+      for (let i = 1; i < table.rows.length; i++) {
+        let brand = table.rows[i].cells[2].innerText.trim();
+        let film = table.rows[i].cells[3].innerText.trim();
+        if (brand) brands.add(brand);
+        if (brand && film) brandFilms.add(`${brand} ${film}`);
+      }
+      let brandFilmUsedTable = document.getElementById("brandFilmUsedTable");
+      brandFilmUsedTable.innerHTML = `
+        <tr>
+          <th id="brandUsedHeader">曾使用的品牌</th>
+          <th id="filmUsedHeader">曾使用的菲林</th>
+        </tr>
+      `;
+      let maxRows = Math.max(brands.size, brandFilms.size);
+      let brandArr = Array.from(brands);
+      let brandFilmArr = Array.from(brandFilms);
+      for (let i = 0; i < maxRows; i++) {
+        let newRow = brandFilmUsedTable.insertRow(-1);
+        let cellBrand = newRow.insertCell(0);
+        let cellFilm = newRow.insertCell(1);
+        if (brandArr[i]) {
+          cellBrand.innerHTML = `<img src="photo/${brandArr[i]}.png" alt="${brandArr[i]}"> ${brandArr[i]}`;
+        }
+        if (brandFilmArr[i]) {
+          cellFilm.innerHTML = `${brandFilmArr[i]} 
+            <img src="photo/PP.png" class="copy-btn" onclick="copyText('${brandFilmArr[i]}', this)">`;
+        }
+      }
+    }
+
+    window.onload = function() {
+      let lang = localStorage.getItem("lang") || "zh";
+      switchLanguage(lang);
+      loadTable();
+      document.getElementById("myTable").addEventListener("input", saveTable);
+    }
+  </script>
+</head>
+<body bgcolor="006DA3">
+  <header>
+    <div>
+      <button id="mainTitleBtn" onclick="location.href='index.html'">我的菲林紀錄</button>
+    </div>
+    <div class="lang-switch">
+      <button onclick="switchLanguage('zh')">Zh</button> /
+      <button onclick="switchLanguage('en')">En</button>
+    </div>
+  </header>
+
+  <h1 id="titleHeader">我的紀錄表</h1>
+
+  <div class="container">
+    <div class="main-table">
+      <table id="myTable">
+        <tr>
+          <th id="countHeader">數量</th>
+          <th id="dateHeader">日期</th>
+          <th id="brandHeader">品牌</th>
+          <th id="filmHeader">菲林</th>
+          <th id="noteHeader">備註</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td contenteditable="true">2026-06-05</td>
+          <td contenteditable="true">Kodak</td>
+          <td contenteditable="true">Portra 400</td>
+          <td contenteditable="true">測試拍攝 / Test Shot</td>
+        </tr>
+      </table>
+      <button id="addRowBtn" onclick="addRow()">新增列</button>
+      <button id="deleteRowBtn" onclick="deleteRow()">刪除列</button>
+    </div>
+
+    <div class="side-table">
+      <table id="brandFilmUsedTable">
+        <tr>
+          <th id="brandUsedHeader">曾使用的品牌</th>
+          <th id="filmUsedHeader">曾使用的菲林</th>
+        </tr>
+        <!-- 品牌和品牌+菲林組合會自動生成 -->
+      </table>
+    </div>
+  </div>
+</body>
+</html>

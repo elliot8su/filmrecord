@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Film record</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color:#003B59;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0086C9;
+      padding: 10px 20px;
+      color:#FFFFFF;
+    }
+    .lang-switch {
+      font-size: 14px;
+    }
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 24px; 
+      margin: 20px;
+      padding: 10px 20px;
+      transition: color 0.3s;
+      color:#FFFFFF;
+    }
+    button:hover {
+      color: #C2C2C2; 
+    }
+    .menu {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 10px;
+    }
+    .slider {
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      margin: 0 auto;
+      position: relative;
+    }
+    .slides {
+      display: flex;
+      width: calc(600px * 54);
+      animation: scroll 54s linear infinite;
+    }
+    .slides img {
+      width: 600px;
+      height: 400px;
+      object-fit: contain;
+      background: #000;
+    }
+    @keyframes scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-16200px); }
+    }
+    .extra-images {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .extra-images img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+    }
+    /* 教學按鈕 */
+    .teach-btn {
+      display: block;
+      margin: 30px auto;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color:#FFFFFF;
+      padding: 10px 20px;
+      transition: color 0.3s;
+    }
+    .teach-btn:hover {
+      color:#C2C2C2;
+    }
+  </style>
+  <script>
+    function switchLanguage(lang) {
+      document.querySelectorAll("[data-lang]").forEach(el => {
+        el.style.display = (el.getAttribute("data-lang") === lang) ? "block" : "none";
+      });
+    }
+  </script>
+</head>
+<body bgcolor=#006DA3 onload="switchLanguage('zh')">
+  <header>
+    <div>
+      <button data-lang="zh" onclick="location.href='index.html'">我的菲林紀錄</button>
+      <button data-lang="en" onclick="location.href='index.html'">My Film Record</button>
+    </div>
+    <div class="menu">
+      <button data-lang="zh" onclick="location.href='date.html'">日期</button>
+      <button data-lang="zh" onclick="location.href='film.html'">菲林</button>
+      <button data-lang="en" onclick="location.href='date.html'">Date</button>
+      <button data-lang="en" onclick="location.href='film.html'">Film</button>
+    </div>
+    <div class="lang-switch">
+      <button onclick="switchLanguage('zh')">Zh</button> /
+      <button onclick="switchLanguage('en')">En</button>
+    </div>
+  </header>
+
+  <div class="slider">
+    <div class="slides">
+      <img src="photo/filmphoto/1.jpg" alt="1">
+      <img src="photo/filmphoto/2.jpg" alt="2">
+      <img src="photo/filmphoto/3.jpg" alt="3">
+      <img src="photo/filmphoto/4.jpg" alt="4">
+      <img src="photo/filmphoto/5.jpg" alt="5">
+      <img src="photo/filmphoto/6.jpg" alt="6">
+      <img src="photo/filmphoto/7.jpg" alt="7">
+      <img src="photo/filmphoto/8.jpg" alt="8">
+      <img src="photo/filmphoto/9.jpg" alt="9">
+      <img src="photo/filmphoto/10.jpg" alt="10">
+      <img src="photo/filmphoto/11.jpg" alt="11">
+      <img src="photo/filmphoto/12.jpg" alt="12">
+      <img src="photo/filmphoto/13.jpg" alt="13">
+      <img src="photo/filmphoto/14.jpg" alt="14">
+      <img src="photo/filmphoto/15.jpg" alt="15">
+      <img src="photo/filmphoto/16.jpg" alt="16">
+      <img src="photo/filmphoto/17.jpg" alt="17">
+      <img src="photo/filmphoto/18.jpg" alt="18">
+      <img src="photo/filmphoto/19.jpg" alt="19">
+      <img src="photo/filmphoto/20.jpg" alt="20">
+      <img src="photo/filmphoto/21.jpg" alt="21">
+      <img src="photo/filmphoto/22.jpg" alt="22">
+      <img src="photo/filmphoto/23.jpg" alt="23">
+      <img src="photo/filmphoto/24.jpg" alt="24">
+      <img src="photo/filmphoto/25.jpg" alt="25">
+      <img src="photo/filmphoto/26.jpg" alt="26">
+      <img src="photo/filmphoto/27.jpg" alt="27">
+      <img src="photo/filmphoto/1.jpg" alt="1">
+      <img src="photo/filmphoto/2.jpg" alt="2">
+      <img src="photo/filmphoto/3.jpg" alt="3">
+      <img src="photo/filmphoto/4.jpg" alt="4">
+      <img src="photo/filmphoto/5.jpg" alt="5">
+      <img src="photo/filmphoto/6.jpg" alt="6">
+      <img src="photo/filmphoto/7.jpg" alt="7">
+      <img src="photo/filmphoto/8.jpg" alt="8">
+      <img src="photo/filmphoto/9.jpg" alt="9">
+      <img src="photo/filmphoto/10.jpg" alt="10">
+      <img src="photo/filmphoto/11.jpg" alt="11">
+      <img src="photo/filmphoto/12.jpg" alt="12">
+      <img src="photo/filmphoto/13.jpg" alt="13">
+      <img src="photo/filmphoto/14.jpg" alt="14">
+      <img src="photo/filmphoto/15.jpg" alt="15">
+      <img src="photo/filmphoto/16.jpg" alt="16">
+      <img src="photo/filmphoto/17.jpg" alt="17">
+      <img src="photo/filmphoto/18.jpg" alt="18">
+      <img src="photo/filmphoto/19.jpg" alt="19">
+      <img src="photo/filmphoto/20.jpg" alt="20">
+      <img src="photo/filmphoto/21.jpg" alt="21">
+      <img src="photo/filmphoto/22.jpg" alt="22">
+      <img src="photo/filmphoto/23.jpg" alt="23">
+      <img src="photo/filmphoto/24.jpg" alt="24">
+      <img src="photo/filmphoto/25.jpg" alt="25">
+      <img src="photo/filmphoto/26.jpg" alt="26">
+      <img src="photo/filmphoto/27.jpg" alt="27">
+    </div>
+  </div>
+
+  <div class="extra-images">
+    <img src="photo/kodak.png" alt="extra1">
+    <img src="photo/fujifilm.png" alt="extra2">
+    <img src="photo/Cinestill.png" alt="extra3">
+    <img src="photo/Adox.png" alt="extra4">
+    <img src="photo/ilford.png" alt="extra5">
+    <img src="photo/Lucky.png" alt="extra6">
+    <img src="photo/noss.png" alt="extra7">
+    <img src="photo/Rollei.png" alt="extra8">
+    <img src="photo/yesstar.png" alt="extra9">
+    <img src="photo/Ferrania.png" alt="extra10">
+  </div>
+
+  <button class="teach-btn" onclick="location.href='teach.html'">教學</button>
+</body>
+</html>
